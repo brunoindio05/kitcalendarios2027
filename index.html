@@ -57,12 +57,13 @@
   /* ===== URGENCY RIBBON (não sticky, some ao rolar) ===== */
   .urgency-ribbon {
     width: 100%;
-    background: linear-gradient(90deg, #B91C1C, #DC2626, #B91C1C);
+    background: #d03a3a;
     padding: 14px 20px;
     text-align: center;
   }
   .ribbon-text {
-    color: #fff;
+    color: #ffffff;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.18);
     font-weight: 800;
     font-size: 15px;
     letter-spacing: 0.03em;
@@ -529,7 +530,7 @@ e.head.appendChild(js)})(window,document,'sentinel','https://api.crispapelariape
 
   <p class="hero-subtitle">Uma coleção completa de modelos digitais para você imprimir, personalizar e produzir seus calendários de 2027 com muito mais praticidade.</p>
 
-  <a href="#modelos" class="hero-scroll" role="button">
+  <a class="hero-scroll" role="button" tabindex="0">
     Role para baixo e veja os modelos
     <span class="hero-scroll-arrow"></span>
   </a>
@@ -1117,11 +1118,29 @@ e.head.appendChild(js)})(window,document,'sentinel','https://api.crispapelariape
       }
       window.scrollTo({ top: Math.max(0, top), behavior: reduz ? 'instant' : 'smooth' });
     }
-    document.querySelectorAll('.hero-scroll, .basico-teaser').forEach(function(el){
+    document.querySelectorAll('.basico-teaser').forEach(function(el){
       el.addEventListener('click', function(e){ e.preventDefault(); irParaPremium(); });
       el.addEventListener('keydown', function(e){
         if(e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){ e.preventDefault(); irParaPremium(); }
       });
+    });
+  })();
+
+  // ---- Seta do hero: rolar até a galeria de modelos (#modelos) ----
+  (function(){
+    var seta = document.querySelector('.hero-scroll');
+    var secao = document.getElementById('modelos');
+    if(!seta || !secao) return;
+    var alvo = secao.querySelector('.section-head') || secao;
+    var FOLGA = 12;
+    function irParaModelos(){
+      var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var top = alvo.getBoundingClientRect().top + window.scrollY - FOLGA;
+      window.scrollTo({ top: Math.max(0, top), behavior: reduz ? 'instant' : 'smooth' });
+    }
+    seta.addEventListener('click', function(e){ e.preventDefault(); irParaModelos(); });
+    seta.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){ e.preventDefault(); irParaModelos(); }
     });
   })();
 
