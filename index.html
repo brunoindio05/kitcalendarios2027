@@ -325,6 +325,7 @@
   .plan-btn.basic, .plan-btn.gold{background:var(--green);color:#fff;box-shadow:0 10px 22px rgba(63,167,114,.35);animation:pulse-green 1.8s infinite;}
   .basico-hint{text-align:center;font-size:12.5px;color:var(--ink-soft);margin-top:10px;font-weight:700;}
   .basico-teaser{text-align:center;font-size:13px;color:var(--green);margin-top:12px;font-weight:800;line-height:1.6;}
+  .basico-teaser, .hero-scroll{cursor:pointer;}
   .css-arrow-down{display:block;width:9px;height:9px;margin:8px auto 0;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(45deg);}
   @keyframes pulse-green{
     0%{box-shadow:0 10px 22px rgba(63,167,114,.35),0 0 0 0 rgba(63,167,114,.5);}
@@ -528,7 +529,7 @@ e.head.appendChild(js)})(window,document,'sentinel','https://api.crispapelariape
 
   <p class="hero-subtitle">Uma coleção completa de modelos digitais para você imprimir, personalizar e produzir seus calendários de 2027 com muito mais praticidade.</p>
 
-  <a href="#modelos" class="hero-scroll">
+  <a href="#modelos" class="hero-scroll" role="button">
     Role para baixo e veja os modelos
     <span class="hero-scroll-arrow"></span>
   </a>
@@ -791,7 +792,7 @@ e.head.appendChild(js)})(window,document,'sentinel','https://api.crispapelariape
           <li>Sem atualizações</li>
         </ul>
         <button class="plan-btn basic" id="basicBtn" style="margin-top:14px;">Quero o Kit Básico</button>
-        <p class="basico-teaser">Temos uma oferta especial para você<span class="css-arrow-down"></span></p>
+        <p class="basico-teaser" role="button" tabindex="0">Temos uma oferta especial para você<span class="css-arrow-down"></span></p>
       </div>
 
       <div class="plan-card premium">
@@ -1090,6 +1091,38 @@ e.head.appendChild(js)})(window,document,'sentinel','https://api.crispapelariape
 
     setTimeout(showNotification, 4000);
     setInterval(showNotification, 20000);
+  })();
+
+  // ---- Rolar até o preço do Kit Premium (seta do hero e teaser do Básico) ----
+  (function(){
+    var premium = document.querySelector('.plan-card.premium');
+    if(!premium) return;
+    var basico = document.getElementById('basicCard');
+    var selo = premium.querySelector('.best-badge');
+    var FOLGA = 12;
+    function irParaPremium(){
+      var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var r = premium.getBoundingClientRect();
+      var cardTop = r.top + window.scrollY;
+      // Parte do selo "Mais vendido" que fica acima da borda do card
+      var seloFora = selo ? Math.max(0, r.top - selo.getBoundingClientRect().top) : 0;
+      var top = cardTop - seloFora - FOLGA;
+      // Desktop: Básico na mesma linha que o Premium -> centraliza o Premium na vertical
+      var ladoALado = basico && Math.abs(basico.getBoundingClientRect().top - r.top) < 40;
+      if (ladoALado && r.height + seloFora + FOLGA * 2 < window.innerHeight) {
+        top = cardTop - seloFora / 2 - (window.innerHeight - r.height) / 2;
+      } else if (basico && !ladoALado) {
+        // Mobile (coluna): nunca deixar sobrar parte do card Básico no topo
+        top = Math.max(top, basico.getBoundingClientRect().bottom + window.scrollY + 1);
+      }
+      window.scrollTo({ top: Math.max(0, top), behavior: reduz ? 'instant' : 'smooth' });
+    }
+    document.querySelectorAll('.hero-scroll, .basico-teaser').forEach(function(el){
+      el.addEventListener('click', function(e){ e.preventDefault(); irParaPremium(); });
+      el.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){ e.preventDefault(); irParaPremium(); }
+      });
+    });
   })();
 
   // ---- Dificultar clonagem casual (não impede clonagem técnica) ----
