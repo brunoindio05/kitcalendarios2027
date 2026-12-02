@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
     --cream:#FFF8EA;
@@ -23,6 +24,8 @@
     --gold-soft:#FCEFD2;
     --line:#EFE2C4;
     --white:#FFFFFF;
+    --navy:#0F2D52;
+    --navy-rgb:15,45,82;
     --shadow: 0 12px 30px rgba(43,33,24,0.10);
   }
   *{box-sizing:border-box;}
@@ -57,27 +60,35 @@
   /* ===== URGENCY RIBBON (não sticky, some ao rolar) ===== */
   .urgency-ribbon {
     width: 100%;
-    background: linear-gradient(90deg, #B91C1C, #DC2626, #B91C1C);
+    background: rgba(var(--navy-rgb),.88);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
     padding: 14px 20px;
     text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   .ribbon-text {
     color: #fff;
     font-weight: 800;
     font-size: 15px;
     letter-spacing: 0.03em;
-    text-transform: uppercase;
     white-space: nowrap;
   }
-  @media (max-width: 480px) { .ribbon-text { font-size: 11px; } }
+  @media (max-width: 480px) { .ribbon-text { font-size: 11px; white-space: normal; text-align: left; } }
   @media (max-width: 360px) { .ribbon-text { font-size: 10px; } }
 
   /* ===== HERO ===== */
-  .hero{padding:56px 0 40px;text-align:center;background:#fdf2dc;}
+  .hero-bg{background:#fff;}
+  .hero{padding:28px 0 40px;text-align:center;background:#fff;}
   .hero h1{
     font-size:clamp(24px,4.6vw,42px);
     font-weight:800;color:var(--ink);
-    max-width:760px;margin:18px auto 0;
+    max-width:760px;margin:0 auto;
     text-align:center !important;width:100%;
   }
   .hero h1 .titulo-destaque{color:#1670E8;}
@@ -91,15 +102,6 @@
   }
   .cover-image-wrapper { max-width: 480px; margin: 24px auto; background: transparent; }
   .cover-image { width: 100%; aspect-ratio: 1 / 1; display: block; border: none; border-radius: 0; }
-
-  .hero-checklist-block { max-width: 480px; margin: 24px auto; text-align: center; }
-  .hero-checklist-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 10px; }
-  .hero-checklist-row-center { justify-content: center; }
-  .hero-check-item {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: var(--green-soft); color: var(--ink);
-    font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 999px;
-  }
 
   .cta-btn{
     font-family:'Baloo 2',sans-serif;font-weight:800;font-size:17px;
@@ -126,7 +128,7 @@
   .section-head p{color:var(--ink-soft);font-weight:600;margin-top:10px;font-size:16px;}
 
   /* ===== GALERIA DE MODELOS ===== */
-  .receber{background:var(--white);}
+  .receber{background:#fff1d6;}
   .entregaveis-carousel{ max-width:100%;margin:0 auto 14px;overflow:hidden; }
   .entregaveis-track{ display:flex;width:max-content; animation:entregaveis-scroll 24s linear infinite; }
   .entregaveis-track-reverse{ animation-direction:reverse; }
@@ -244,7 +246,20 @@
   .bonus-price .free-tag{
     font-family:'Baloo 2',sans-serif;font-weight:800;font-size:13px;color:var(--green);
     background:var(--green-soft);padding:3px 10px;border-radius:999px;
+    text-transform:uppercase;
   }
+  /* layout horizontal dos bônus */
+  .bonus-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+  .bonus-card{position:relative;display:flex;align-items:center;gap:14px;text-align:left;padding:30px 16px 16px;}
+  .bonus-card .bonus-img-wrapper{flex:0 0 96px;width:96px;margin-bottom:0;}
+  .bonus-card .bonus-body{flex:1;min-width:0;}
+  .bonus-card .bonus-sub{margin:0 0 8px;}
+  .bonus-card .bonus-price{justify-content:flex-start;}
+  .bonus-badge{position:absolute;top:0;left:0;background:var(--red);color:#fff;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:11px;letter-spacing:.5px;padding:4px 12px;border-radius:18px 0 12px 0;}
+  .section-head h2 span{color:var(--red);}
+  .bonus-total{text-align:center;color:var(--green);font-weight:800;font-size:16px;margin-top:24px;}
+  @media(max-width:480px){.bonus-total-bar{font-size:15px !important;justify-content:flex-start !important;text-align:left !important;}}
+  @media(max-width:480px){.oferta-head h2{font-size:26px !important;}.oferta-head p{font-size:14px !important;}}
 
   /* ===== OFERTA ===== */
   .oferta{background:linear-gradient(180deg,var(--cream) 0%, var(--cream-2) 100%);}
@@ -266,7 +281,7 @@
     white-space: nowrap;
     z-index: 2;
   }
-  .plan-tag{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;color:var(--ink);text-align:center;margin-bottom:14px;}
+  .plan-tag{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;color:var(--ink);text-align:center;margin-bottom:8px;}
   .plan-price-block{text-align:center;margin-bottom:10px;}
   #basicCard .plan-tag,
   #basicCard .plan-price-block,
@@ -309,7 +324,7 @@
     padding:15px;border-radius:14px;text-align:center;width:100%;
     display:block;text-decoration:none;border:none;cursor:pointer;box-sizing:border-box;
   }
-  .plan-btn.basic, .plan-btn.gold{background:var(--green);color:#fff;box-shadow:0 10px 22px rgba(63,167,114,.35);animation:pulse-green 1.8s infinite;}
+  .plan-btn.basic, .plan-btn.gold{background:var(--green);color:#fff;box-shadow:0 8px 16px rgba(63,167,114,.30);}
   .basico-hint{text-align:center;font-size:12.5px;color:var(--ink-soft);margin-top:10px;font-weight:700;}
   .basico-teaser{text-align:center;font-size:13px;color:var(--green);margin-top:12px;font-weight:800;line-height:1.6;}
   .css-arrow-down{display:block;width:9px;height:9px;margin:8px auto 0;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(45deg);}
@@ -450,53 +465,437 @@
   @media(max-width:600px){
     .social-proof{top:12px;right:12px;left:auto;max-width:240px;width:calc(100% - 24px);}
   }
+  @media (max-width: 640px){
+    .plans{display:grid !important;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch;padding-left:0;padding-right:0;max-width:none;}
+    #oferta .wrap{padding-left:8px;padding-right:8px;}
+
+    #basicCard,
+    .plan-card.premium{display:flex;flex-direction:column;min-width:0;margin:0;padding:20px 10px 14px;border-radius:18px;}
+
+    #basicCard .plan-tag,
+    .plan-card.premium .plan-tag{order:0;font-weight:800;font-size:17px;line-height:1.2;color:var(--gold);text-align:center;margin:0 0 8px;}
+
+    #basicCard .plan-list,
+    .plan-card.premium .plan-list{order:1;font-size:13px;line-height:1.35;}
+    .plan-card.premium .plan-bonus-heading,
+    .plan-card.premium .plan-bonus-list{order:2;font-size:12.5px;}
+
+    #basicCard .plan-price-block,
+    .plan-card.premium .plan-price-block{
+      order:3;
+      margin:auto 0 0;
+      padding:14px 0 0;
+      min-height:0;
+      border:0;
+      text-align:center;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:flex-end;
+      gap:2px;
+    }
+    #basicCard .plan-price-block > *,
+    .plan-card.premium .plan-price-block > *{margin:0;}
+
+    #basicCard .plan-old-price-line,
+    .plan-card.premium .plan-old-price-line{font-size:12px;line-height:1.2;}
+
+    #basicCard .plan-price,
+    .plan-card.premium .plan-price{font-family:'Poppins',sans-serif;font-weight:900;font-size:36px;line-height:1;color:#2B6957;}
+    #basicCard .plan-price small,
+    .plan-card.premium .plan-price small{font-size:16px;font-weight:900;}
+
+    #basicCard .plan-pay-once{font-size:11px !important;font-weight:600 !important;margin:2px 0 0 !important;}
+
+    .plan-card.premium .plan-old-price-line{font-size:12px;}
+    .plan-card.premium .plan-economia{font-size:11.5px;}
+
+    #basicCard .plan-btn,
+    .plan-card.premium .plan-btn{order:4;margin-top:12px !important;padding:14px 6px;font-size:13px;line-height:1.2;}
+
+    .plan-card.premium .plan-badge:not(.plan-badge--solid){font-size:11px !important;padding:5px 12px !important;top:-12px !important;}
+  }
+  @media (max-width: 640px){
+    #basicCard .plan-old-price-line,
+    #basicCard .plan-old-price,
+    .plan-card.premium .plan-old-price-line,
+    .plan-card.premium .plan-old-price{
+      font-family:'Poppins',sans-serif;font-weight:700;font-size:12px;
+      color:#D6293A;text-decoration:line-through;
+    }
+    #basicCard .plan-price small,
+    .plan-card.premium .plan-price small{display:none;}
+    #basicCard .plan-btn,
+    .plan-card.premium .plan-btn{
+      font-weight:900;font-size:14px;
+      text-transform:uppercase;letter-spacing:.01em;
+    }
+  }
+  .plan-badge--soft,.plan-badge--solid{display:inline-flex;align-items:center;gap:6px;align-self:center;font-family:'Poppins',sans-serif;font-weight:700;font-size:11px;line-height:1;text-transform:uppercase;letter-spacing:.03em;padding:7px 12px;border-radius:999px;margin:0 0 10px;}
+  .plan-badge--soft{background:var(--gold-soft);color:var(--gold);}
+  .plan-badge--solid{background:var(--gold);color:#fff;}
+  #basicCard,.plan-card.premium{display:flex;flex-direction:column;}
+  #basicCard .plan-badge, .plan-card.premium .plan-badge--solid{order:0;}
+  #basicCard .plan-tag, .plan-card.premium .plan-tag{order:1;}
+  .plan-card.premium .plan-divider{order:1;}
+  #basicCard .plan-list, .plan-card.premium .plan-list{order:2;}
+  .plan-card.premium .plan-bonus-heading, .plan-card.premium .plan-bonus-list{order:3;}
+  #basicCard .plan-price-block, .plan-card.premium .plan-price-block{order:4;margin-top:auto;}
+  #basicCard .plan-btn, .plan-card.premium .plan-btn{order:5;}
+  #basicCard .plan-list, .plan-card.premium .plan-list{margin-top:0;padding-top:0;}
+  h1,
+  h2{
+    font-family:'Poppins',sans-serif !important;
+    font-weight:800 !important;
+    letter-spacing:-0.01em;
+    line-height:1.15;
+    text-transform:none;
+  }
+
+  .plan-tag{
+    font-family:'Poppins',sans-serif !important;
+    font-weight:800 !important;
+    letter-spacing:0;
+  }
+
+  .plan-btn,
+  .cta-btn{
+    font-family:'Poppins',sans-serif !important;
+    font-weight:900 !important;
+    text-transform:uppercase;
+    letter-spacing:.01em;
+  }
+
+  /* ===== Fontes dos cards (todas as telas) ===== */
+  #basicCard .plan-list li,
+  .plan-card.premium .plan-list li,
+  .plan-card.premium .plan-bonus-list li{
+    font-family:'Poppins',sans-serif;font-weight:500;
+  }
+  .plan-card.premium .plan-bonus-heading{
+    font-family:'Poppins',sans-serif;font-weight:800;
+  }
+  .plan-price,
+  .plan-price small{
+    font-family:'Poppins',sans-serif;font-weight:900;
+  }
+  .plan-card.premium .plan-badge:not(.plan-badge--solid){
+    font-family:'Poppins',sans-serif !important;font-weight:700 !important;
+  }
+
+  /* ===== Visual dos cards (celular) ===== */
+  @media (max-width: 640px){
+    #basicCard,
+    .plan-card.premium{
+      background:#fff;
+      border-radius:22px;
+      padding:16px 12px 14px;
+      box-shadow:0 10px 24px rgba(43,33,24,.12);
+    }
+    #basicCard{border-top:6px solid var(--gold);}
+    .plan-card.premium{padding-top:28px;}
+
+    .plan-badge--soft,.plan-badge--solid{font-size:10.5px;padding:7px 12px;}
+
+    .plan-list:not(.off) li{position:relative;padding-left:26px;text-align:left;margin-bottom:10px;line-height:1.35;font-size:13px;}
+    .plan-list:not(.off) li::before{
+      content:"";position:absolute;left:0;top:1px;width:18px;height:18px;margin-top:0;border-radius:0;
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316A34A' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center/contain no-repeat;
+    }
+    .plan-list li.star-item{color:inherit;font-weight:500;}
+
+    #basicCard .plan-list,
+    .plan-card.premium .plan-list{margin:0 0 6px;padding:0;gap:0;}
+
+    #basicCard .plan-list li,
+    .plan-card.premium .plan-list li{
+      margin:0 0 6px;
+      padding-top:0;
+      padding-bottom:0;
+      min-height:0;
+      line-height:1.3;
+    }
+
+    #basicCard .plan-list:not(.off) li::before,
+    .plan-card.premium .plan-list:not(.off) li::before{top:0;}
+
+    .plan-card.premium .plan-bonus-heading{color:var(--gold);font-size:11.5px;text-transform:uppercase;text-align:center;margin:12px 0 8px;}
+    .plan-card.premium .plan-bonus-list li{font-size:12.5px;}
+
+    .plan-card.premium .plan-bonus-list{margin:0;padding:0;gap:0;}
+
+    .plan-card.premium .plan-bonus-list li{
+      margin:0 0 6px;
+      padding-top:0;
+      padding-bottom:0;
+      min-height:0;
+      line-height:1.3;
+    }
+
+    .plan-card.premium .plan-bonus-heading{margin:10px 0 6px;}
+
+    .plan-card.premium .plan-bonus-list li .gift{position:relative;top:0;}
+
+    #basicCard .plan-btn,
+    .plan-card.premium .plan-btn{width:100%;border-radius:18px;box-shadow:0 8px 16px rgba(63,167,114,.30);}
+  }
+
+  @keyframes btnPulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.05);}
+  }
+  .plan-btn{
+    display:block;
+    transform-origin:center;
+    animation:btnPulse 1.6s ease-in-out infinite;
+    will-change:transform;
+  }
+  .plan-btn:hover{animation-play-state:paused;}
+  @media (prefers-reduced-motion: reduce){
+    .plan-btn{animation:none;}
+  }
+
+  /* ===== PROVA SOCIAL (avaliações) ===== */
+  .ps-section{background:var(--cream);padding:36px 0 32px;}
+  .ps-section[hidden]{display:none;}
+  .ps-section .wrap{padding-left:14px;padding-right:14px;}
+  .ps-title{
+    text-align:center;text-transform:uppercase;color:var(--ink);
+    font-size:clamp(20px,5.6vw,30px);line-height:1.15;max-width:640px;margin:0 auto 10px;
+  }
+  .ps-title .ps-hl{color:#c1395f;}
+  .ps-sub{text-align:center;font-size:15px;line-height:1.5;color:var(--ink-soft);font-weight:500;max-width:440px;margin:0 auto 18px;}
+  .ps-card{
+    background:#fff;border-radius:24px;box-shadow:var(--shadow);
+    padding:22px 16px;max-width:520px;width:100%;margin:0 auto;
+    display:grid;grid-template-columns:40% 60%;align-items:center;
+  }
+  .ps-score{text-align:center;padding-right:10px;}
+  .ps-avg{font-size:60px;font-weight:800;line-height:1;color:#286B50;}
+  .ps-stars{display:flex;justify-content:center;gap:2px;margin:8px 0 6px;color:#E5AC24;}
+  .ps-stars svg{width:16px;height:16px;fill:currentColor;display:block;}
+  .ps-total{font-size:12.5px;font-weight:600;color:#8A8178;}
+  .ps-bars{display:flex;flex-direction:column;gap:10px;min-width:0;padding-left:10px;}
+  .ps-bar-row{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:#4A4540;}
+  .ps-bar-num{flex:0 0 12px;text-align:center;}
+  .ps-bar-track{flex:1;height:12px;background:#E5E5E5;border-radius:999px;overflow:hidden;min-width:0;}
+  .ps-bar-fill{height:100%;background:#E5AC24;border-radius:999px;}
+  @media (max-width:360px){.ps-avg{font-size:50px;}}
+
+  .hero h1.hero-title{
+    margin:0 0 10px;
+    text-align:center;
+    font-size:40px;
+    line-height:1.1;
+    color:var(--navy) !important;
+  }
+  .hero-subtitle-bold{
+    margin:0 auto 14px;
+    max-width:560px;
+    text-align:center;
+    font-family:'Poppins',sans-serif;
+    font-weight:700;
+    font-size:18px;
+    line-height:1.35;
+    color:#5B5B5B;
+  }
+  @media (max-width: 640px){
+    .hero h1.hero-title{font-size:32px;}
+    .hero-subtitle-bold{font-size:16px;}
+  }
+
+  .cover-image-wrapper.hero-banner{
+    width:100%;
+    max-width:720px;
+    margin:24px auto;
+    padding:0 16px;
+    box-sizing:border-box;
+  }
+  .hero-banner .cover-image{
+    display:block;
+    width:100%;
+    height:auto;
+    aspect-ratio:4 / 3;
+    object-fit:cover;
+    border-radius:20px;
+    box-shadow:0 10px 28px rgba(15,45,82,0.15);
+  }
+  @media (max-width: 640px){
+    .cover-image-wrapper.hero-banner{padding:0 16px;}
+    .hero-banner .cover-image{border-radius:16px;}
+  }
+
+  .hero-cta-block{text-align:center;margin-top:24px;margin-bottom:32px;}
+  .hero .cta-btn.hero-cta{
+    font-family:'Poppins',sans-serif;font-weight:800 !important;text-transform:uppercase;
+    background:#3FA772;color:#fff;border-radius:14px;padding:14px 20px;font-size:15px;
+    box-shadow:0 6px 16px rgba(63,167,114,.30);
+    width:100%;max-width:320px;display:inline-block;text-align:center;margin:0 auto;
+    text-decoration:none;
+  }
+  .hero-trust{margin-top:20px;display:flex;flex-direction:column;gap:10px;align-items:center;font-family:'Poppins',sans-serif;font-weight:500;font-size:13px;color:#6B6B6B;padding:0 20px;box-sizing:border-box;max-width:100%;}
+  .hero-trust-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;}
+  .hero-trust-item{display:inline-flex;align-items:center;gap:6px;}
+  .hero-trust-item svg{flex:0 0 15px;width:15px;height:15px;}
+  @media (max-width: 640px){
+    .hero .cta-btn.hero-cta{width:100%;max-width:300px;padding:13px 18px;font-size:14px;}
+    .hero-trust{font-size:12.5px;}
+    .hero-trust-row{column-gap:12px;justify-content:center;}
+  }
+
+  /* ===== BÔNUS: refinamento de design e espaçamento ===== */
+  .bonus{padding:32px 0;}
+  .bonus .wrap{padding-left:16px;padding-right:16px;}
+  .bonus .section-head{margin-bottom:20px;}
+  .bonus .bonus-grid{grid-template-columns:repeat(2,1fr);gap:14px;max-width:880px;margin:0 auto;}
+  .bonus .bonus-card{
+    position:relative;overflow:hidden;
+    display:flex;align-items:center;gap:14px;text-align:left;
+    background:#FFF1D6;
+    border:1px solid rgba(201,150,47,.25);border-radius:18px;
+    padding:14px 16px;
+    box-shadow:0 6px 16px rgba(43,33,24,.08);
+    transition:transform .2s ease;
+  }
+  .bonus .bonus-card .bonus-img-wrapper{flex:0 0 96px;width:96px;height:96px;aspect-ratio:auto;border-radius:12px;margin-bottom:0;}
+  .bonus .bonus-card .bonus-img-wrapper img{width:100%;height:100%;object-fit:cover;}
+  .bonus .bonus-card h3{font-family:'Poppins',sans-serif;font-weight:700;font-size:16px;color:#2B2118;margin:0 0 4px;}
+  .bonus .bonus-card .bonus-sub{font-size:13.5px;line-height:1.4;color:#5A4A3A;margin:0 0 8px;}
+  .bonus .bonus-card .bonus-price{display:flex;align-items:center;justify-content:flex-start;gap:8px;}
+  .bonus .bonus-card .bonus-price .old-price{font-size:13px;color:#8A7A6A;}
+  .bonus .bonus-card .bonus-price .free-tag{
+    font-family:'Poppins',sans-serif;font-weight:700;font-size:11.5px;
+    background:rgba(63,167,114,.14);color:#2E8B5B;padding:4px 10px;border-radius:999px;text-transform:uppercase;
+  }
+  .bonus .bonus-card .bonus-badge{
+    position:absolute;top:0;left:0;
+    background:#D6293A;color:#fff;
+    font-family:'Poppins',sans-serif;font-weight:800;font-size:11px;
+    padding:4px 10px;border-radius:14px 0 12px 0;
+  }
+  @media (hover:hover) and (min-width:641px){
+    .bonus .bonus-card:hover{transform:translateY(-2px);}
+  }
+  @media (max-width: 640px){
+    .bonus{padding:24px 0;}
+    .bonus .bonus-grid{grid-template-columns:1fr;gap:12px;}
+    .bonus .bonus-card .bonus-img-wrapper{flex:0 0 80px;width:80px;height:80px;}
+    .bonus .bonus-card h3{font-size:15px;}
+    .bonus .bonus-card .bonus-sub{font-size:13px;}
+  }
+
+  /* ===== PROVA SOCIAL: card flutuante / 3D ===== */
+  @keyframes floatCard{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-6px);}
+  }
+  @keyframes floatCardSm{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-4px);}
+  }
+  .ps-section .ps-card{
+    border:1px solid rgba(255,255,255,.9);
+    background:linear-gradient(180deg,#FFFFFF 0%,#FFFCF5 100%);
+    box-shadow:0 2px 4px rgba(43,33,24,.06),0 10px 20px rgba(43,33,24,.10),0 28px 48px rgba(43,33,24,.14),inset 0 1px 0 rgba(255,255,255,1);
+    transform-style:preserve-3d;
+    transition:transform .3s ease,box-shadow .3s ease;
+    animation:floatCard 4s ease-in-out infinite;
+  }
+  .ps-section .ps-avg{text-shadow:0 2px 0 rgba(31,90,60,.25),0 8px 16px rgba(31,90,60,.20);}
+  .ps-section .ps-stars{filter:drop-shadow(0 2px 3px rgba(201,150,47,.45));}
+  .ps-section .ps-bar-fill{
+    background:linear-gradient(180deg,#F2B93B,#D89A1E);
+    box-shadow:0 2px 4px rgba(201,150,47,.35),inset 0 1px 0 rgba(255,255,255,.45);
+  }
+  .ps-section .ps-bar-track{box-shadow:inset 0 1px 3px rgba(0,0,0,.12);}
+  @media (hover:hover) and (min-width:641px){
+    .ps-section .ps-card:hover{
+      animation:none;
+      transform:perspective(900px) rotateX(3deg) rotateY(-3deg) translateY(-8px);
+      box-shadow:0 36px 60px rgba(43,33,24,.20),inset 0 1px 0 rgba(255,255,255,1);
+    }
+  }
+  @media (max-width:640px){
+    .ps-section .ps-card{
+      animation-name:floatCardSm;
+      box-shadow:0 14px 28px rgba(43,33,24,.14),inset 0 1px 0 rgba(255,255,255,1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ps-section .ps-card{animation:none;}
+  }
+
+  /* ===== GARANTIA (card) ===== */
+  .garantia-card{
+    background:#FFFFFF;border-radius:28px;padding:32px 24px;
+    max-width:520px;margin:0 auto;text-align:center;
+    box-shadow:0 16px 40px rgba(43,33,24,.10);
+  }
+  .garantia-card-selo{width:120px;height:120px;display:block;margin:0 auto;object-fit:contain;}
+  .garantia-pill-wrap{margin-top:16px;}
+  .garantia-pill{
+    display:inline-flex;align-items:center;gap:6px;
+    background:rgba(31,90,60,.08);color:#1F5A3C;
+    font-family:'Poppins',sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;
+    padding:6px 14px;border-radius:999px;
+  }
+  .garantia-card .garantia-title{
+    font-family:'Poppins',sans-serif;font-weight:800;font-size:26px;line-height:1.2;
+    color:#1F5A3C;text-align:center;margin:12px 0 0;
+  }
+  .garantia-card .garantia-text{
+    font-family:'Poppins',sans-serif;font-weight:500;font-size:16px;line-height:1.5;
+    color:#4A3F35;text-align:center;margin:12px 0 22px;
+  }
+  .garantia-card .garantia-text strong{color:#E8590C;font-weight:700;}
+  .garantia-card .cta-btn.garantia-cta{
+    font-family:'Poppins',sans-serif;font-weight:800 !important;text-transform:uppercase;
+    background:#3FA772;color:#fff;border-radius:16px;padding:16px 28px;
+    width:100%;max-width:380px;display:inline-block;text-align:center;margin-top:0;
+    text-decoration:none;
+  }
+  .garantia-seguranca{display:flex;justify-content:center;margin-top:20px;padding:0;}
+  .garantia-seguranca img{display:block;width:100%;max-width:360px;height:auto;margin:0 auto;}
+  @media (max-width:640px){
+    .garantia-card .garantia-title{font-size:22px;}
+    .garantia-seguranca img{max-width:100%;}
+  }
 </style>
-<!-- Meta Pixel Code -->
 <script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '2661627287587716');
-fbq('track', 'PageView');
+(function(s,e,n,t,i){s[n]=s[n]||function(){(s[n].q=s[n].q||[]).push(arguments)};
+var js=e.createElement('script');js.async=1;js.src=t+'?tid='+i;
+e.head.appendChild(js)})(window,document,'sentinel','https://api.crispapelariapersonalizada.online/api/t/tracker.js','f8cdcf3c-c4ec-409b-8ff7-7597754227dd');
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=2661627287587716&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
 </head>
 <body>
 
 <!-- ===== BARRA DE URGÊNCIA (não fixa, some ao rolar) ===== -->
 <div class="urgency-ribbon">
-  <span class="ribbon-text">🔥 OFERTA ESPECIAL VÁLIDA SOMENTE HOJE <span class="dynamic-date"></span></span>
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-right:8px;vertical-align:-4px;"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4.2l2.6 1.6"/><path d="M4.5 4.5L8 2.5"/><path d="M19.5 4.5L16 2.5"/></svg>
+  <span class="ribbon-text">A promoção dessa página acaba no dia <span class="dynamic-date"></span></span>
 </div>
 
 <!-- ===== HERO ===== -->
+<div class="hero-bg">
 <header class="hero wrap">
-  <span class="eyebrow">Download instantâneo</span>
-    <h1>Transforme folhas de papel em uma <span class="titulo-verde-2">Cidade 3D Completa</span>, pronta em 3 passos: é só <span class="titulo-verde-2">imprimir, recortar e montar</span></h1>
+    <h1 class="hero-title">Kit Cidade de Papel 3D</h1>
+  <p class="hero-subtitle-bold">Transforme folhas de papel em uma Cidade 3D Completa, pronta em 3 passos: é só imprimir, recortar e montar</p>
 
-  <div class="cover-image-wrapper">
-    <img src="img/capa.webp" alt="Kit Cidade de Papel 3D" class="cover-image" width="1080" height="1080" style="width:100%;max-width:480px;height:auto;aspect-ratio:1/1;margin:0 auto;display:block;border-radius:16px;">
+  <div class="cover-image-wrapper hero-banner">
+    <img src="img/banner-cidade.webp" alt="Kit Cidade de Papel 3D: casinhas de papel, celular com os PDFs e a Cristina com tesoura e cola" class="cover-image" width="1200" height="900" loading="lazy">
   </div>
 
   <p class="hero-subtitle">Uma atividade criativa e divertida que transforma qualquer momento em uma experiência de construção, imaginação e brincadeira para crianças e adultos.</p>
 
-  <div class="hero-checklist-block">
-    <div class="hero-checklist-row">
-      <span class="hero-check-item">✓ Acesso imediato</span>
-      <span class="hero-check-item">✓ Arquivos digitais</span>
-    </div>
-    <div class="hero-checklist-row hero-checklist-row-center">
-      <span class="hero-check-item">✓ Prontos para imprimir</span>
+  <div class="hero-cta-block">
+    <a href="#oferta" class="cta-btn hero-cta">QUERO O KIT CIDADE DE PAPEL 3D</a>
+    <div class="hero-trust">
+      <div class="hero-trust-row"><span class="hero-trust-item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#6B6B6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>Acesso imediato após a compra</span></div>
+      <div class="hero-trust-row"><span class="hero-trust-item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#6B6B6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Compra 100% segura</span><span class="hero-trust-item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#6B6B6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8.2-7.5 9.5-4.4-1.3-7.5-4.9-7.5-9.5V6L12 3z"/></svg>15 dias de garantia total</span></div>
     </div>
   </div>
 </header>
+</div>
 
 <!-- ===== GALERIA DE MODELOS ===== -->
 <section class="receber">
@@ -541,7 +940,7 @@ src="https://www.facebook.com/tr?id=2661627287587716&ev=PageView&noscript=1"
     <p class="galeria-obs">Dica: Use um papelão para deixar a estrutura mais estável.</p>
     <div class="galeria-cta" style="text-align:center;margin-top:28px;">
       <a href="#bonus" class="cta-btn">Quero minha Cidade de Papel 3D</a>
-      <p style="margin:14px 0 0;font-size:14px;font-weight:700;color:var(--ink-soft);">Pagamento único • Acesso imediato • Garantia de 7 dias</p>
+      <p style="margin:14px 0 0;font-size:14px;font-weight:700;color:var(--ink-soft);">Pagamento único • Acesso imediato • Garantia de 15 dias</p>
       <p style="margin:12px 0 0;font-size:14px;font-weight:700;color:var(--ink-soft);">Oferta especial válida somente hoje.</p>
     </div>
   </div>
@@ -649,77 +1048,85 @@ src="https://www.facebook.com/tr?id=2661627287587716&ev=PageView&noscript=1"
 <section class="bonus" id="bonus">
   <div class="wrap">
     <div class="section-head">
-      <span class="section-eyebrow">Bônus inclusos</span>
-      <h2>Você também leva</h2>
+      <span class="section-eyebrow">Presente Especial</span>
+      <h2>Compre agora e receba <span>+4 bônus exclusivos:</span></h2>
     </div>
     <div class="bonus-grid">
       <div class="bonus-card">
+        <span class="bonus-badge">BÔNUS 1</span>
         <div class="bonus-img-wrapper"><img src="img/bonus-1.webp" alt="Bônus: Guia de montagem"></div>
-        <h3>Guia de montagem</h3>
-        <p class="bonus-sub">PDF passo a passo explicando como montar cada casinha com facilidade.</p>
-        <div class="bonus-price"><span class="old-price">R$ 17,90</span><span class="free-tag">Grátis</span></div>
+        <div class="bonus-body">
+          <h3>Guia de montagem</h3>
+          <p class="bonus-sub">PDF passo a passo para montar cada casinha com facilidade.</p>
+          <div class="bonus-price"><span class="old-price">R$ 17,90</span><span class="free-tag"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:4px;vertical-align:-1px;"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Grátis hoje</span></div>
+        </div>
       </div>
       <div class="bonus-card">
+        <span class="bonus-badge">BÔNUS 2</span>
         <div class="bonus-img-wrapper"><img src="img/bonus-2.webp" alt="Bônus: Papéis recomendados"></div>
-        <h3>Papéis recomendados</h3>
-        <p class="bonus-sub">Lista de papéis e gramaturas ideais para um acabamento com cara premium.</p>
-        <div class="bonus-price"><span class="old-price">R$ 14,90</span><span class="free-tag">Grátis</span></div>
+        <div class="bonus-body">
+          <h3>Papéis recomendados</h3>
+          <p class="bonus-sub">Lista de papéis e gramaturas para um acabamento com cara de produto premium.</p>
+          <div class="bonus-price"><span class="old-price">R$ 14,90</span><span class="free-tag"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:4px;vertical-align:-1px;"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Grátis hoje</span></div>
+        </div>
       </div>
       <div class="bonus-card">
-        <div class="bonus-img-wrapper"><img src="img/bonus-3.webp" alt="Bônus: Árvores e placas de cenário"></div>
-        <h3>Árvores e placas extras</h3>
-        <p class="bonus-sub">Elementos de cenário para enriquecer ainda mais a sua cidade.</p>
-        <div class="bonus-price"><span class="old-price">R$ 24,90</span><span class="free-tag">Grátis</span></div>
+        <span class="bonus-badge">BÔNUS 3</span>
+        <div class="bonus-img-wrapper"><img src="img/bonus-3.webp" alt="Bônus: Árvores e placas extras"></div>
+        <div class="bonus-body">
+          <h3>Árvores e placas extras</h3>
+          <p class="bonus-sub">Elementos de cenário para enriquecer ainda mais a sua cidade.</p>
+          <div class="bonus-price"><span class="old-price">R$ 24,90</span><span class="free-tag"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:4px;vertical-align:-1px;"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Grátis hoje</span></div>
+        </div>
       </div>
       <div class="bonus-card">
+        <span class="bonus-badge">BÔNUS 4</span>
         <div class="bonus-img-wrapper"><img src="img/bonus-4.webp" alt="Bônus: +1000 brinquedos de papel"></div>
-        <h3>+1000 brinquedos de papel</h3>
-        <p class="bonus-sub">Um acervo extra de brinquedos de papel para imprimir e montar sem parar.</p>
-        <div class="bonus-price"><span class="old-price">R$ 29,90</span><span class="free-tag">Grátis</span></div>
+        <div class="bonus-body">
+          <h3>+1000 brinquedos de papel</h3>
+          <p class="bonus-sub">Um acervo extra de brinquedos de papel para imprimir e montar sem parar.</p>
+          <div class="bonus-price"><span class="old-price">R$ 29,90</span><span class="free-tag"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:4px;vertical-align:-1px;"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Grátis hoje</span></div>
+        </div>
       </div>
+    </div>
+    <div class="bonus-total-bar" style="display:flex;align-items:center;justify-content:center;gap:10px;background:#2B6957;color:#fff;border-radius:18px;padding:16px 20px;margin-top:22px;box-shadow:0 8px 20px rgba(43,105,87,0.25);font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;line-height:1.2;text-align:center;text-transform:uppercase;letter-spacing:.01em;">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="#3FD16F" stroke="#0F3D2E" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><path d="M12 21s-7.5-4.7-9.6-9.2C.9 8.4 2.8 4.5 6.4 4.5c2.1 0 3.7 1.1 5.6 3.2 1.9-2.1 3.5-3.2 5.6-3.2 3.6 0 5.5 3.9 4 7.3C19.5 16.3 12 21 12 21z"/></svg>
+      <span>Valor total dos bônus → tudo grátis hoje!</span>
     </div>
   </div>
 </section>
 
 <!-- ===== OFERTA ===== -->
-<section class="oferta" id="oferta">
+<section class="oferta" id="oferta" style="scroll-margin-top:80px;">
   <div class="wrap">
-    <div class="section-head">
-      <h2>Escolha seu Kit</h2>
-      <p>Aproveite o desconto especial para começar a construir sua cidade de papel.</p>
+    <div class="oferta-head" style="text-align:center;margin:0 auto 28px;max-width:920px;">
+      <h2 style="margin:0 0 10px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:34px;line-height:1.1;text-transform:uppercase;color:var(--ink);letter-spacing:.01em;">Escolha seu kit</h2>
+      <p style="margin:0 auto;max-width:420px;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:16px;line-height:1.35;color:var(--ink-soft);text-wrap:balance;">Oferta especial por tempo limitado · Acesso imediato</p>
     </div>
     <div class="plans">
-      <div class="plan-card basic">
-        <span class="plan-tag">Kit Básico</span>
-        <span class="plan-price" style="display:block;text-align:center;">R$ 10<small>,00</small></span>
-        <span style="display:block;text-align:center;font-size:13px;font-weight:600;color:var(--ink-soft);margin-top:2px;">pagamento único</span>
-        <ul class="plan-list">
-          <li class="star-item">Cidade completa: 12 casas temáticas</li>
-        </ul>
+      <div class="plan-card basic" id="basicCard">
+        <span class="plan-badge plan-badge--soft"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>Oferta básica</span>
+        <span class="plan-tag">8 casas de papel 3D</span>
+        <div class="plan-price-block" style="margin-bottom:0;">
+          <div class="plan-old-price-line"><span class="plan-old-price">De R$ 27,00 por apenas</span></div>
+          <span class="plan-price" style="display:block;text-align:center;">R$ 10<small>,00</small></span>
+        </div>
         <ul class="plan-list off">
           <li>Sem bônus incluídos</li>
           <li>Sem suporte prioritário</li>
           <li>Sem atualizações</li>
         </ul>
-        <button type="button" id="basicBtn" class="plan-btn basic" style="margin-top:14px;" onclick="document.getElementById('downsellModal').classList.add('show')">Quero o Kit Básico</button>
-        <div class="basico-teaser">
-          <a href="#premium-card" style="color:inherit;text-decoration:none;display:block;">
-            Temos uma oferta especial para você
-            <span class="css-arrow-down"></span>
-          </a>
-        </div>
+        <a href="https://pay.wiapy.com/ULlNHvi0KP" class="plan-btn basic" id="basicBtn" style="margin-top:14px;">Comprar agora</a>
       </div>
 
       <div class="plan-card premium" id="premium-card" style="position:relative;">
         <span class="plan-badge" style="display:inline-block;background:var(--green);color:#fff;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12px;padding:4px 14px;border-radius:999px;margin-bottom:8px;position:absolute; top:-14px; left:50%; transform:translateX(-50%); white-space:nowrap; z-index:2;">Mais vendido</span>
+        <span class="plan-badge plan-badge--solid"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.5 1 2 2 2 0-3-1-5 1-8z"/></svg>Super oferta</span>
         <div class="plan-tag">Kit Cidade de Papel 3D</div>
         <div class="plan-price-block">
-          <div class="plan-old-price-line">De <span class="plan-old-price">R$ 97</span> por</div>
-          <div class="plan-price">R$ 24<small>,90</small></div>
-          <div class="plan-economia">Valor Economizado R$ 72,10</div>
-          <div class="plan-pay-once">pagamento único</div>
+          <div class="plan-old-price-line"><span class="plan-old-price">De R$ 67,00 por apenas</span></div>
+          <div class="plan-price">R$ 18<small>,00</small></div>
         </div>
-        <div class="plan-divider"></div>
         <ul class="plan-list">
           <li class="star-item">Cidade completa: 12 casas temáticas</li>
           <li>Pizzaria e restaurante de sushi inclusos</li>
@@ -727,7 +1134,7 @@ src="https://www.facebook.com/tr?id=2661627287587716&ev=PageView&noscript=1"
           <li>Download instantâneo</li>
           <li>Acesso vitalício</li>
           <li>Coleção completa</li>
-          <li>Garantia de 7 dias</li>
+          <li>Garantia de 15 dias</li>
         </ul>
         <div class="plan-bonus-heading">+ Bônus inclusos</div>
         <ul class="plan-bonus-list">
@@ -735,25 +1142,85 @@ src="https://www.facebook.com/tr?id=2661627287587716&ev=PageView&noscript=1"
           <li><span class="gift"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><rect x="4" y="12" width="16" height="9" rx="1"/><path d="M12 8V21"/><path d="M12 8C12 8 12 4 9 4C7.5 4 7 5.2 7 6C7 7.5 8.5 8 9 8H12Z"/><path d="M12 8C12 8 12 4 15 4C16.5 4 17 5.2 17 6C17 7.5 15.5 8 15 8H12Z"/></svg></span> Papéis recomendados</li>
           <li><span class="gift"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><rect x="4" y="12" width="16" height="9" rx="1"/><path d="M12 8V21"/><path d="M12 8C12 8 12 4 9 4C7.5 4 7 5.2 7 6C7 7.5 8.5 8 9 8H12Z"/><path d="M12 8C12 8 12 4 15 4C16.5 4 17 5.2 17 6C17 7.5 15.5 8 15 8H12Z"/></svg></span> Árvores e placas extras</li>
           <li><span class="gift"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><rect x="4" y="12" width="16" height="9" rx="1"/><path d="M12 8V21"/><path d="M12 8C12 8 12 4 9 4C7.5 4 7 5.2 7 6C7 7.5 8.5 8 9 8H12Z"/><path d="M12 8C12 8 12 4 15 4C16.5 4 17 5.2 17 6C17 7.5 15.5 8 15 8H12Z"/></svg></span> +1000 brinquedos de papel</li>
-          <li><span class="gift"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><rect x="4" y="12" width="16" height="9" rx="1"/><path d="M12 8V21"/><path d="M12 8C12 8 12 4 9 4C7.5 4 7 5.2 7 6C7 7.5 8.5 8 9 8H12Z"/><path d="M12 8C12 8 12 4 15 4C16.5 4 17 5.2 17 6C17 7.5 15.5 8 15 8H12Z"/></svg></span> Kit Vilarejo Bíblico (com animais e personagens)</li>
+          <li><span class="gift"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><rect x="4" y="12" width="16" height="9" rx="1"/><path d="M12 8V21"/><path d="M12 8C12 8 12 4 9 4C7.5 4 7 5.2 7 6C7 7.5 8.5 8 9 8H12Z"/><path d="M12 8C12 8 12 4 15 4C16.5 4 17 5.2 17 6C17 7.5 15.5 8 15 8H12Z"/></svg></span> Kit Vilarejo (com animais e personagens)</li>
           <li><span class="gift"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><rect x="4" y="12" width="16" height="9" rx="1"/><path d="M12 8V21"/><path d="M12 8C12 8 12 4 9 4C7.5 4 7 5.2 7 6C7 7.5 8.5 8 9 8H12Z"/><path d="M12 8C12 8 12 4 15 4C16.5 4 17 5.2 17 6C17 7.5 15.5 8 15 8H12Z"/></svg></span> 200 Jogos Infantis</li>
         </ul>
-        <a href="https://ggcheckout.app/checkout/v5/aNOIoGZ9BBjHVDwejuv6" class="plan-btn gold">Quero o Pack Completo</a>
+        <a href="https://pay.wiapy.com/_SVzTtq9q" class="plan-btn gold">Comprar agora</a>
       </div>
     </div>
+    <p class="oferta-footnote" style="text-align:center;margin:18px auto 0;max-width:420px;font-family:'Poppins',sans-serif;font-weight:600;font-size:13px;line-height:1.4;color:var(--ink-soft);">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px;"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Acesso imediato após a compra · Oferta válida até <span class="dynamic-date"></span>
+    </p>
     <img src="img/metodos.webp" alt="Formas de pagamento aceitas" style="max-width:220px;width:100%;margin:32px auto 0;display:block;">
   </div>
 </section>
 
+<!-- ===== PROVA SOCIAL ===== -->
+<section class="ps-section" id="provaSocial" hidden>
+  <div class="wrap">
+    <h2 class="ps-title">Mais <span class="ps-hl">criatividade</span>, menos telas e muita diversão em família!</h2>
+    <p class="ps-sub">Veja o que as famílias que adquiriram o kit estão falando.</p>
+    <div class="ps-card">
+      <div class="ps-score">
+        <div class="ps-avg" id="psAvg"></div>
+        <div class="ps-stars" id="psStars" aria-hidden="true"></div>
+        <div class="ps-total" id="psTotal"></div>
+      </div>
+      <div class="ps-bars" id="psBars"></div>
+    </div>
+  </div>
+</section>
+<script>
+  // ===== CONFIGURAÇÃO DA PROVA SOCIAL =====
+  // ATENÇÃO: nota 4.9 e total 2.545 foram informados para avaliação visual.
+  // A distribuição por estrela abaixo é PROVISÓRIA (soma = 2.545).
+  // ANTES DE PUBLICAR: validar e substituir pelos números reais de avaliações.
+  var PROVA_SOCIAL = {
+    notaMedia: 4.9,
+    totalAvaliacoes: 2545,
+    estrelas: { 5: 2290, 4: 210, 3: 30, 2: 10, 1: 5 } // qtd. por nota; a soma deve ser igual ao total
+  };
+
+  (function(){
+    var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
+    function num(v){ return typeof v === 'number' && isFinite(v) && v >= 0; }
+    function valido(c){
+      if (!(num(c.notaMedia) && c.notaMedia > 0 && c.notaMedia <= 5 && num(c.totalAvaliacoes) && c.totalAvaliacoes > 0)) return false;
+      var soma = 0;
+      for (var n = 1; n <= 5; n++) { if (!num(c.estrelas[n])) return false; soma += c.estrelas[n]; }
+      return soma === c.totalAvaliacoes;
+    }
+    var c = PROVA_SOCIAL;
+    if (!valido(c)) return;
+
+    var el = function(id){ return document.getElementById(id); };
+    el('psAvg').textContent = c.notaMedia.toFixed(1).replace('.', ',');
+    var stars = '', i;
+    for (i = 0; i < 5; i++) stars += STAR;
+    el('psStars').innerHTML = stars;
+    el('psTotal').textContent = c.totalAvaliacoes.toLocaleString('pt-BR') + ' avaliações';
+
+    var bars = '';
+    for (i = 5; i >= 1; i--) {
+      var pct = Math.min(100, Math.round(c.estrelas[i] / c.totalAvaliacoes * 100));
+      bars += '<div class="ps-bar-row"><span class="ps-bar-num">' + i + '</span>' +
+              '<div class="ps-bar-track"><div class="ps-bar-fill" style="width:' + pct + '%"></div></div></div>';
+    }
+    el('psBars').innerHTML = bars;
+    el('provaSocial').hidden = false;
+  })();
+</script>
+
 <!-- ===== GARANTIA ===== -->
 <section class="garantia">
   <div class="wrap">
-    <div class="garantia-box">
-      <img src="img/garantia.webp" alt="Garantia de 7 dias" class="garantia-selo-img">
-      <h3>Você tem 7 dias para conhecer o material</h3>
-      <p>Você pode acessar o material, conhecer o conteúdo e decidir se ele é ideal para você. Se dentro de 7 dias você entender que o material não atende às suas expectativas, poderá solicitar o reembolso conforme as condições da compra.</p>
-      <div class="garantia-secure">🔒 Sua compra é 100% segura e protegida</div>
-      <div class="metodos-row"><span>Pix</span><span>Cartão de crédito</span></div>
+    <div class="garantia-card">
+      <img src="img/garantia.webp" alt="Selo de garantia incondicional de 15 dias" class="garantia-card-selo" width="120" height="120">
+      <div class="garantia-pill-wrap"><span class="garantia-pill"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8.2-7.5 9.5-4.4-1.3-7.5-4.9-7.5-9.5V6L12 3z"/></svg>Risco zero</span></div>
+      <h3 class="garantia-title">Garantia Incondicional de 15 Dias</h3>
+      <p class="garantia-text">Teste o kit por 15 dias. Se não ficar 100% satisfeito(a), devolvemos <strong>todo o seu dinheiro</strong>, sem perguntas.</p>
+      <a href="#oferta" class="cta-btn hero-cta garantia-cta">QUERO COMPRAR COM SEGURANÇA</a>
+      <div class="garantia-seguranca"><img src="img/seguranca-2.webp" alt="Compra segura: pagamento protegido e garantia de 15 dias" width="600" height="84" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -789,7 +1256,7 @@ src="https://www.facebook.com/tr?id=2661627287587716&ev=PageView&noscript=1"
       </div>
       <div class="faq-item">
         <button class="faq-q">Tenho garantia? <span class="plus">+</span></button>
-        <div class="faq-a"><p>Sim. A compra possui garantia de 7 dias, conforme as condições informadas na oferta.</p></div>
+        <div class="faq-a"><p>Sim. A compra possui garantia de 15 dias, conforme as condições informadas na oferta.</p></div>
       </div>
     </div>
 
@@ -799,7 +1266,7 @@ src="https://www.facebook.com/tr?id=2661627287587716&ev=PageView&noscript=1"
 
     <div class="guarantee">
       <div class="seal">🛡️</div>
-      <div><strong>Garantia de 7 dias</strong><span>Se não gostar do material, devolvemos 100% do seu dinheiro, sem perguntas.</span></div>
+      <div><strong>Garantia de 15 dias</strong><span>Se não gostar do material, devolvemos 100% do seu dinheiro, sem perguntas.</span></div>
     </div>
   </div>
 </section>
@@ -878,18 +1345,18 @@ src="https://www.facebook.com/tr?id=2661627287587716&ev=PageView&noscript=1"
   (function(){
     const notificacoes = [
       { nome: "Mariana S.", cidade: "Belo Horizonte", kit: "Kit Premium" },
-      { nome: "Carla E.", cidade: "Curitiba", kit: "Kit Básico" },
+      { nome: "Carla E.", cidade: "Curitiba", kit: "Kit Premium" },
       { nome: "Fernanda L.", cidade: "Recife", kit: "Kit Premium" },
       { nome: "Juliana M.", cidade: "Porto Alegre", kit: "Kit Premium" },
       { nome: "Rafaela T.", cidade: "São Paulo", kit: "Kit Premium" },
       { nome: "Patrícia G.", cidade: "Salvador", kit: "Kit Premium" },
-      { nome: "Camila R.", cidade: "Fortaleza", kit: "Kit Básico" },
+      { nome: "Camila R.", cidade: "Fortaleza", kit: "Kit Premium" },
       { nome: "Bruna A.", cidade: "Goiânia", kit: "Kit Premium" },
       { nome: "Luciana F.", cidade: "Campinas", kit: "Kit Premium" },
-      { nome: "Vanessa D.", cidade: "Brasília", kit: "Kit Básico" },
+      { nome: "Vanessa D.", cidade: "Brasília", kit: "Kit Premium" },
       { nome: "Beatriz F.", cidade: "Manaus", kit: "Kit Premium" },
       { nome: "Larissa N.", cidade: "Florianópolis", kit: "Kit Premium" },
-      { nome: "Tainá C.", cidade: "Natal", kit: "Kit Básico" },
+      { nome: "Tainá C.", cidade: "Natal", kit: "Kit Premium" },
       { nome: "Débora S.", cidade: "Belém", kit: "Kit Premium" },
       { nome: "Renata P.", cidade: "Uberlândia", kit: "Kit Premium" },
     ];
@@ -933,33 +1400,6 @@ src="https://www.facebook.com/tr?id=2661627287587716&ev=PageView&noscript=1"
 </script>
 
 <div id="socialProof" class="social-proof"></div>
-
-<div class="overlay" id="downsellModal">
-  <div class="modal">
-    <button class="modal-close" onclick="document.getElementById('downsellModal').classList.remove('show')">×</button>
-
-    <div class="modal-img-wrapper">
-      <img src="img/capa.webp" alt="Kit Cidade de Papel 3D completo">
-    </div>
-
-    <div class="modal-price-row">
-      <div class="modal-price-label">De <span class="modal-price-old">R$ 24,90</span> pelo menor valor:</div>
-      <div class="modal-price-new">R$ 19<small>,90</small></div>
-      <div class="modal-price-diff">Pagamento único · Acesso imediato</div>
-    </div>
-
-    <div class="modal-chips">
-      <span class="modal-chip">✓ Cidade completa (12 casas + pizzaria + sushi)</span>
-    </div>
-    <div class="modal-chips">
-      <span class="modal-chip">✓ Bônus exclusivos inclusos</span>
-      <span class="modal-chip">✓ Garantia 7 Dias</span>
-    </div>
-
-    <a href="https://ggcheckout.app/checkout/v5/c25c5ka9603pc1LptxRH" class="modal-btn-primary" id="acceptOffer">SIM! QUERO O PREMIUM POR R$ 19,90</a>
-    <a href="https://ggcheckout.app/checkout/v5/jmc5a5fEW0C0ydPFQ8fs" class="modal-btn-secondary" id="declineOffer">Não, quero o Kit Básico</a>
-  </div>
-</div>
 
 </body>
 </html>

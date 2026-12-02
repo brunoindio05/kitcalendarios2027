@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedido confirmado</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --creme: #fdf2dc;
+    --marrom: #4a3426;
+    --marrom-claro: #7a5c44;
+    --verde: #0fd726;
+    --verde-escuro: #0ba81d;
+    --branco: #ffffff;
+  }
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  body{
+    background: var(--creme);
+    color: var(--marrom);
+    font-family: 'Nunito', sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+  }
+  .container{
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .selo{
+    font-size: 48px;
+    margin-bottom: 12px;
+  }
+  h1{
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 23px;
+    color: var(--marrom);
+    margin-bottom: 12px;
+  }
+  p{
+    font-size: 14.5px;
+    color: var(--marrom-claro);
+    margin-bottom: 10px;
+  }
+  .caixa{
+    background: var(--branco);
+    border: 1px solid #e8d7b0;
+    border-radius: 16px;
+    padding: 18px;
+    margin-top: 20px;
+    font-size: 13.5px;
+    color: var(--marrom-claro);
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="selo">✅</div>
+    <h1>Seu pedido foi confirmado!</h1>
+    <p>Em alguns minutos você recebe o acesso por e-mail, com todas as instruções.</p>
+    <p>Fique de olho na caixa de entrada (e também no spam/promoções).</p>
+    <div class="caixa">
+      Qualquer dúvida, é só responder o e-mail de confirmação da compra que a gente te ajuda.
+    </div>
+  </div>
+</body>
+</html>
