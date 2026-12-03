@@ -682,6 +682,30 @@
   .ps-bar-fill{height:100%;background:#E5AC24;border-radius:999px;}
   @media (max-width:360px){.ps-avg{font-size:50px;}}
 
+  /* ===== QUEM CRIOU O PROJETO ===== */
+  .criador-card{
+    background:#fff;border-radius:24px;padding:28px;border:1px solid var(--line);
+    box-shadow:0 6px 18px rgba(43,33,24,.08);
+    max-width:520px;width:100%;margin:22px auto 0;
+    display:flex;align-items:center;gap:24px;
+  }
+  .criador-foto{
+    flex:0 0 auto;width:150px;height:150px;border-radius:50%;object-fit:cover;display:block;
+    border:4px solid var(--green);box-shadow:0 6px 16px rgba(43,33,24,.15);
+  }
+  .criador-info{min-width:0;}
+  .criador-eyebrow{display:block;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:4px;}
+  .criador-nome{font-size:32px;line-height:1.1;margin:0 0 4px;color:var(--ink);}
+  .criador-cargo{font-weight:700;font-size:16px;color:var(--ink);margin:0 0 10px;}
+  .criador-texto{font-size:14.5px;line-height:1.55;color:var(--ink-soft);margin:0 0 14px;}
+  .criador-selos{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0;}
+  .criador-selos li{background:var(--green-soft);color:var(--ink);font-weight:700;font-size:12.5px;padding:6px 12px;border-radius:999px;}
+  @media (max-width:640px){
+    .criador-card{flex-direction:column;text-align:center;gap:16px;}
+    .criador-foto{width:120px;height:120px;}
+    .criador-selos{justify-content:center;}
+  }
+
   .hero h1.hero-title{
     margin:0 0 10px;
     text-align:center;
@@ -1167,6 +1191,19 @@ e.head.appendChild(js)})(window,document,'sentinel','https://api.crispapelariape
         <div class="ps-total" id="psTotal"></div>
       </div>
       <div class="ps-bars" id="psBars"></div>
+    </div>
+    <div class="criador-card">
+      <img class="criador-foto" src="img/perfil.webp" alt="Cristina Linz, Cris Papelaria" width="150" height="150" loading="lazy">
+      <div class="criador-info">
+        <span class="criador-eyebrow">Quem criou o projeto</span>
+        <h3 class="criador-nome">Cristina Linz</h3>
+        <p class="criador-cargo">Papeleira desde 2012</p>
+        <p class="criador-texto">Com mais de 10 anos de dedicação à papelaria, desenvolvi cada modelo deste kit pensando na sua praticidade: arquivos com corte descomplicado, visual sofisticado e montagem rápida para imprimir em casa ou na gráfica.</p>
+        <ul class="criador-selos">
+          <li>✓ +10 anos na papelaria</li>
+          <li>✓ Prontos para imprimir</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
