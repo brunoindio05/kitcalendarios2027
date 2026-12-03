@@ -114,6 +114,26 @@
   }
   .cover-image-wrapper { max-width: 380px; margin: 24px auto; background: transparent; }
   .cover-image { width: 100%; aspect-ratio: 1 / 1; display: block; border: none; border-radius: 20px; }
+  .cover-image-wrapper.hero-banner{
+    width:100%;
+    max-width:720px;
+    margin:24px auto;
+    padding:0 16px;
+    box-sizing:border-box;
+  }
+  .hero-banner .cover-image{
+    display:block;
+    width:100%;
+    height:auto;
+    aspect-ratio:4 / 3;
+    object-fit:cover;
+    border-radius:20px;
+    box-shadow:0 10px 28px rgba(155,44,111,0.15);
+  }
+  @media (max-width: 640px){
+    .cover-image-wrapper.hero-banner{padding:0 16px;}
+    .hero-banner .cover-image{border-radius:16px;}
+  }
 
   .hero-checklist-block { max-width: 480px; margin: 24px auto; text-align: center; }
   .hero-checklist-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 10px; }
@@ -523,7 +543,7 @@ e.head.appendChild(js)})(window,document,'sentinel','https://api.crispapelariape
   <p class="hero-subtitle-bold">Pequenas no tamanho, grandes nas bênçãos.</p>
 
   <div class="cover-image-wrapper hero-banner">
-    <img src="img/mockup.webp" alt="Mini Bíblias Imprimíveis" class="cover-image">
+    <img src="img/mockup.png" alt="Mini Bíblias Imprimíveis: mini bíblias montadas como chaveiro, celular com os templates do Canva e Cristina montando" class="cover-image" width="1200" height="900" loading="lazy">
   </div>
 
   <p class="hero-subtitle">Uma lembrança especial, única e cheia de propósito para cada ocasião. O recurso ideal para presentes significativos, lembrancinhas de igreja, batizados, primeiras comunhões ou um mimo para abençoar alguém.</p>
@@ -1002,16 +1022,16 @@ e.head.appendChild(js)})(window,document,'sentinel','https://api.crispapelariape
   // ---- Notificaciones de prueba social ----
   (function(){
     const notificaciones = [
-      { nombre: "Maria G.", ciudad: "São Paulo", pack: "Pack Completo" },
-      { nombre: "Sofia R.", ciudad: "Rio de Janeiro", pack: "Pack Completo" },
-      { nombre: "Fernanda T.", ciudad: "Belo Horizonte", pack: "Pack Completo" },
-      { nombre: "Camila R.", ciudad: "Curitiba", pack: "Pack Completo" },
-      { nombre: "Isabela M.", ciudad: "Porto Alegre", pack: "Pack Completo" },
-      { nombre: "Daniela P.", ciudad: "Salvador", pack: "Pack Completo" },
-      { nombre: "Juliana A.", ciudad: "Brasília", pack: "Pack Completo" },
-      { nombre: "Luciana F.", ciudad: "Fortaleza", pack: "Pack Completo" },
-      { nombre: "Gabriela S.", ciudad: "Goiânia", pack: "Pack Completo" },
-      { nombre: "Renata C.", ciudad: "Recife", pack: "Pack Completo" },
+      { nombre: "Maria G.", ciudad: "São Paulo", pack: "Super Oferta" },
+      { nombre: "Sofia R.", ciudad: "Rio de Janeiro", pack: "Super Oferta" },
+      { nombre: "Fernanda T.", ciudad: "Belo Horizonte", pack: "Super Oferta" },
+      { nombre: "Camila R.", ciudad: "Curitiba", pack: "Super Oferta" },
+      { nombre: "Isabela M.", ciudad: "Porto Alegre", pack: "Super Oferta" },
+      { nombre: "Daniela P.", ciudad: "Salvador", pack: "Super Oferta" },
+      { nombre: "Juliana A.", ciudad: "Brasília", pack: "Super Oferta" },
+      { nombre: "Luciana F.", ciudad: "Fortaleza", pack: "Super Oferta" },
+      { nombre: "Gabriela S.", ciudad: "Goiânia", pack: "Super Oferta" },
+      { nombre: "Renata C.", ciudad: "Recife", pack: "Super Oferta" },
     ];
 
     let idx = 0;
@@ -1031,7 +1051,7 @@ e.head.appendChild(js)})(window,document,'sentinel','https://api.crispapelariape
         </div>
         <div>
           <div class="sp-name">${n.nombre}</div>
-          <div class="sp-text">Comprou o <span class="sp-plan">${n.pack}</span> agora</div>
+          <div class="sp-text">Comprou a <span class="sp-plan">${n.pack}</span> agora</div>
           <div class="sp-loc">${n.ciudad}</div>
         </div>
       `;
