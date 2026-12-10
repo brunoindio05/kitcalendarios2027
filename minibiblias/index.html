@@ -1114,5 +1114,17 @@ e.head.appendChild(js)})(window,document,'sentinel','https://api.crispapelariape
 
 <div id="socialProof" class="social-proof"></div>
 
+<script>
+  // Sempre abrir/recarregar a página no topo, mesmo com #âncora na URL.
+  // Não afeta cliques em links de âncora depois que a página já carregou.
+  if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+  window.addEventListener('load', function() {
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  });
+</script>
+
 </body>
 </html>
