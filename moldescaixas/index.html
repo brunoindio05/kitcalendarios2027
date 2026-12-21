@@ -15,7 +15,7 @@ e.head.appendChild(js)})(window,document,'sentinel','https://api.crispapelariape
   <link rel="dns-prefetch" href="https://i.postimg.cc">
 
   <style>
-    .hero-image-wrap { box-sizing: border-box; width: 100%; max-width: 540px; margin-top: 0; margin-bottom: 0; margin-left: auto; margin-right: auto; padding: 0; border: 2px dashed #f9a8d4; outline: 0; box-shadow: none; background: #fdf2f8; overflow: hidden; border-radius: 12px; aspect-ratio: 1 / 1; }
+    .hero-image-wrap { box-sizing: border-box; width: 100%; max-width: 540px; margin-top: 0; margin-bottom: 0; margin-left: auto; margin-right: auto; padding: 0; border: 0; outline: 0; box-shadow: none; background: none; overflow: hidden; border-radius: 12px; aspect-ratio: 4 / 3; }
     .hero-image-wrap img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .hero-image-frame.hero-image-frame { border-width: 0; box-shadow: none; background: none; }
     .criadora { display: flex; align-items: center; gap: 20px; background: #ffffff; border: 1px solid #f9a8d4; border-radius: 20px; padding: 20px; margin: 32px auto 0; width: 100%; max-width: 36rem; box-sizing: border-box; text-align: left; }
@@ -97,7 +97,8 @@ e.head.appendChild(js)})(window,document,'sentinel','https://api.crispapelariape
     }
     /* Imagens fora do carrossel (-12%) */
     .hero-image-frame.hero-image-frame { max-width: 300px; }
-    .passos-image-wrap { max-width: 370px; }
+    @media (max-width: 600px) { .hero-image-frame.hero-image-frame { max-width: 540px; } }
+    .passos-image-wrap { width: 80%; max-width: 296px; }
     .criadora-foto-wrap { width: 98px; height: 98px; }
     @media (max-width: 600px) { .criadora-foto-wrap { width: 92px; height: 92px; } }
     .criadora-nome { font-size: 19.4px; }
@@ -105,7 +106,7 @@ e.head.appendChild(js)})(window,document,'sentinel','https://api.crispapelariape
     img[src$="nnzwUg9.webp"] { max-width: 88%; margin-left: auto; margin-right: auto; }
     img[alt^="Garantia"] { width: 112px; }
     /* NOTIFICACOES DE COMPRAS (dados reais fornecidos pelo dono da pagina) */
-    .compra-notif { position: fixed; right: calc(12px + env(safe-area-inset-right, 0px)); top: calc(12px + env(safe-area-inset-top, 0px)); z-index: 80; display: flex; align-items: center; gap: 10px; box-sizing: border-box; width: clamp(170px, 50vw, 230px); padding: 10px 12px; background: #ffffff; border: 1px solid #f9a8d4; border-radius: 14px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12); opacity: 0; visibility: hidden; pointer-events: none; transform: translateX(120%); transition: transform 350ms ease, opacity 350ms ease, visibility 0s linear 350ms; }
+    .compra-notif { position: fixed; right: calc(12px + env(safe-area-inset-right, 0px)); top: calc(12px + var(--altura-barra, 0px) + env(safe-area-inset-top, 0px)); z-index: 80; display: flex; align-items: center; gap: 10px; box-sizing: border-box; width: clamp(170px, 50vw, 230px); padding: 10px 12px; background: #ffffff; border: 1px solid #f9a8d4; border-radius: 14px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12); opacity: 0; visibility: hidden; pointer-events: none; transform: translateX(120%); transition: transform 350ms ease, opacity 350ms ease, visibility 0s linear 350ms; }
     .compra-notif.is-visible { opacity: 1; visibility: visible; transform: translateX(0); transition: transform 350ms ease, opacity 350ms ease, visibility 0s; }
     .compra-notif-ico { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #dcfce7; color: #16a34a; }
     .compra-notif-ico svg { width: 16px; height: 16px; display: block; }
@@ -183,6 +184,16 @@ e.head.appendChild(js)})(window,document,'sentinel','https://api.crispapelariape
     #testimonials-slider > * { transition: transform 400ms ease; }
     #slider-btn-left[aria-disabled="true"], #slider-btn-right[aria-disabled="true"] { opacity: .4; cursor: default; }
     @media (prefers-reduced-motion: reduce) { #testimonials-slider > * { transition: none; } }
+    /* Barra de urgencia fixa no topo */
+    :root { --altura-barra: 0px; }
+    html.com-barra { --altura-barra: 40px; scroll-padding-top: var(--altura-barra); }
+    body { padding-top: var(--altura-barra); }
+    .barra-urgencia { position: fixed; top: 0; left: 0; right: 0; z-index: 90; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 12px; background: #be185d; color: #ffffff; font-weight: 700; font-size: 14px; line-height: 20px; text-align: center; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
+    .barra-urgencia[hidden] { display: none; }
+    .barra-urgencia svg { flex: 0 0 18px; width: 18px; height: 18px; color: #ffffff; }
+    #data-urgencia { white-space: nowrap; }
+    @media (max-width: 767px) { html.com-barra { --altura-barra: 38px; } .barra-urgencia { font-size: 13px; line-height: 18px; } }
+    @media (max-width: 377px) { html.com-barra { --altura-barra: 56px; } }
 </style>
 
   <!-- Google Fonts Non-Blocking Asynchronous Loading -->
@@ -198,6 +209,14 @@ e.head.appendChild(js)})(window,document,'sentinel','https://api.crispapelariape
 
 </head>
 <body class="min-h-screen selection:bg-primary-100 selection:text-primary-700 font-sans text-slate-900 bg-white antialiased">
+
+  <div class="barra-urgencia" role="status" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="13" r="8"></circle>
+      <path d="M12 9v4l2.5 2M5 3 2 6M22 6l-3-3M6.4 18.7 4 21M17.6 18.7 20 21"></path>
+    </svg>
+    <span>A promoção dessa página acaba no dia <span id="data-urgencia"></span></span>
+  </div>
 
   <!-- 2. Hero Headline Area -->
   <header class="relative pt-10 pb-12 md:pt-16 md:pb-16 overflow-hidden bg-white">
@@ -227,7 +246,7 @@ e.head.appendChild(js)})(window,document,'sentinel','https://api.crispapelariape
       <!-- Hero Image Container -->
       <div class="hero-image-frame max-w-[340px] xs:max-w-[380px] sm:max-w-[460px] md:max-w-[520px] lg:max-w-[560px] w-full mx-auto mb-6 md:mb-8 rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border-2 sm:border-4 border-primary-300 bg-slate-950 relative">
         <div class="hero-image-wrap">
-          <img src="images/mockup.webp" alt="Mockup da Biblioteca Profissional de Moldes de Caixas" width="1080" height="1080" decoding="async" onerror="this.style.visibility='hidden'">
+          <img src="images/capa-caixas-moldes.webp" alt="Mockup da Biblioteca Profissional de Moldes de Caixas: moldes editáveis no Canva para imprimir, recortar e montar" width="1448" height="1086" fetchpriority="high" decoding="async">
         </div>
       </div>
 
@@ -1311,6 +1330,33 @@ e.head.appendChild(js)})(window,document,'sentinel','https://api.crispapelariape
     }
 
     iniciar();
+  })();
+  </script>
+
+  <!-- Barra de urgencia: data de hoje (America/Sao_Paulo) -->
+  <script>
+  (function () {
+    var barra = document.querySelector('.barra-urgencia');
+    var data = document.getElementById('data-urgencia');
+    if (!barra || !data) return;
+    var formato = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', year: 'numeric' });
+
+    function atualizar() {
+      var hoje = formato.format(new Date());
+      if (data.textContent !== hoje) data.textContent = hoje;
+    }
+
+    function medir() {
+      document.documentElement.style.setProperty('--altura-barra', barra.offsetHeight + 'px');
+    }
+
+    atualizar();
+    barra.hidden = false;
+    document.documentElement.classList.add('com-barra');
+    medir();
+    if ('ResizeObserver' in window) new ResizeObserver(medir).observe(barra);
+    else window.addEventListener('resize', medir);
+    setInterval(atualizar, 60000);
   })();
   </script>
 
