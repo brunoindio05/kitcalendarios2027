@@ -382,6 +382,32 @@
       h1.titulo { font-size: 52px; }
     }
   </style>
+<script>
+(function(){
+  var ORIGENS = {
+    minibiblias: {
+      tid: 'b71b7fb9-c263-46ce-b25a-b694d5d6f737',
+      checkout: 'https://pay.wiapy.com/Hs0PmYM7lM8'
+    }
+    // quando criar o clone pra outro produto, adiciona uma linha aqui, ex:
+    // calendarios: { tid: 'TOKEN_DO_CONTAINER', checkout: 'LINK_DO_CLONE_NA_WIAPY' }
+  };
+
+  var params = new URLSearchParams(window.location.search);
+  var from = params.get('from') || 'minibiblias'; // enquanto só existe esse, é o padrão
+  var origem = ORIGENS[from] || ORIGENS['minibiblias'];
+
+  // injeta o script de rastreio com o token certo
+  (function(s,e,n,t,i){s[n]=s[n]||function(){(s[n].q=s[n].q||[]).push(arguments)};
+  var js=e.createElement('script');js.async=1;js.src=t+'?tid='+i;
+  e.head.appendChild(js)})(window,document,'sentinel','https://api.crispapelariapersonalizada.online/api/t/tracker.js',origem.tid);
+
+  // corrige o link de todos os botões de compra pro checkout certo
+  document.querySelectorAll('a[href*="pay.wiapy.com"]').forEach(function(a){
+    a.href = origem.checkout;
+  });
+})();
+</script>
 </head>
 <body>
 
@@ -611,7 +637,7 @@
   <script>
     // CONFIGURAÇÃO dos links
     var CONFIG = {
-      LINK_ACEITAR: "https://pay.wiapy.com/LaQrL_IcLn",   // Guia Visual por R$ 19,90 (Wiapy)
+      LINK_ACEITAR: "https://pay.wiapy.com/Hs0PmYM7lM8",   // Guia Visual por R$ 19,90 (Wiapy)
       LINK_ULTIMA: "https://pay.wiapy.com/C21tX2H9jNl",   // Guia Visual por R$ 9,90 (popup do "Não, obrigada")
       LINK_RECUSAR: "#"                                    // PLACEHOLDER: redirecionamento de quem recusa tudo (página de obrigado/acesso)
     };
@@ -644,11 +670,12 @@
 
     // Popup de R$ 9,90 com cronômetro de 2 minutos: abre no "Não, obrigada" ou quando o cupom acaba
     (function () {
+      try { localStorage.removeItem("guiaCupomFim"); localStorage.removeItem("guiaPopFim"); } catch (e) {}
       var abrir = document.getElementById("abrirPopup");
       var pop = document.getElementById("pop");
       var tempoEl = pop && pop.querySelector(".pop-tempo");
       if (!abrir || !pop) { return; }
-      var CHAVE = "guiaPopFim", timer = null;
+      var timer = null;
       function fmt(r) { var m = Math.floor(r / 60), sg = r % 60; return (m < 10 ? "0" : "") + m + ":" + (sg < 10 ? "0" : "") + sg; }
       function expirou() {
         if (timer) { clearInterval(timer); timer = null; }
@@ -656,12 +683,7 @@
         tempoEl.textContent = "Tempo esgotado. Esta condição foi encerrada.";
       }
       function abrirPop() {
-        var fim = null;
-        try { fim = parseInt(localStorage.getItem(CHAVE), 10); } catch (e) {}
-        if (!fim) {
-          fim = Date.now() + 120 * 1000;
-          try { localStorage.setItem(CHAVE, String(fim)); } catch (e) {}
-        }
+        var fim = Date.now() + 120 * 1000;
         pop.hidden = false;
         pop.classList.remove("expirou");
         tempoEl.innerHTML = 'Esta condição fica disponível por <b id="popRelogio">02:00</b>';
@@ -671,7 +693,6 @@
           if (r <= 0) { expirou(); return; }
           relogio.textContent = fmt(r);
         }
-        if (fim <= Date.now()) { expirou(); return; }
         passo();
         if (timer) { clearInterval(timer); }
         timer = setInterval(passo, 1000);
@@ -682,6 +703,7 @@
 
     // Cupom raspadinha
     (function () {
+      try { localStorage.removeItem("guiaCupomFim"); localStorage.removeItem("guiaPopFim"); } catch (e) {}
       var area = document.getElementById("ticketArea");
       var canvas = document.getElementById("raspa");
       var caixa = document.getElementById("caixaPreco");
@@ -722,11 +744,10 @@
         if (cta) { cta.classList.remove("travado"); cta.classList.add("btn-pulse"); cta.removeAttribute("aria-disabled"); }
         if (dica) { dica.classList.add("oculto"); }
         var fim = Date.now() + 5 * 60 * 1000;
-        try { localStorage.setItem(CHAVE, String(fim)); } catch (err) {}
         rodarRelogio(fim);
       }
 
-      var CHAVE = "guiaCupomFim", pilula = document.getElementById("cupomTempo"), relo = document.getElementById("cupomRelogio"), tick = null;
+      var pilula = document.getElementById("cupomTempo"), relo = document.getElementById("cupomRelogio"), tick = null;
       function rodarRelogio(fim) {
         pilula.hidden = false;
         function passo() {
@@ -747,22 +768,6 @@
         if (dica) { dica.textContent = "O cupom expirou."; dica.classList.remove("oculto"); }
         if (window.abrirPopupFinal) { window.abrirPopupFinal(); }
       }
-      // Se a pessoa já raspou e voltou/recarregou, o relógio continua de onde parou
-      var salvo = null;
-      try { salvo = parseInt(localStorage.getItem(CHAVE), 10); } catch (err) {}
-      if (salvo) {
-        revelado = true;
-        canvas.classList.add("some"); area.classList.add("aberto");
-        if (salvo > Date.now()) {
-          precoAtual.textContent = "R$ 19,90"; caixa.classList.add("com-cupom");
-          if (cta) { cta.classList.remove("travado"); cta.classList.add("btn-pulse"); cta.removeAttribute("aria-disabled"); }
-          if (dica) { dica.classList.add("oculto"); }
-          rodarRelogio(salvo);
-        } else {
-          pilula.hidden = false; expirar();
-        }
-      }
-
       function ponto(e) {
         var r = canvas.getBoundingClientRect();
         return { x: e.clientX - r.left, y: e.clientY - r.top };
