@@ -382,32 +382,6 @@
       h1.titulo { font-size: 52px; }
     }
   </style>
-<script>
-(function(){
-  var ORIGENS = {
-    minibiblias: {
-      tid: 'b71b7fb9-c263-46ce-b25a-b694d5d6f737',
-      checkout: 'https://pay.wiapy.com/Hs0PmYM7lM8'
-    }
-    // quando criar o clone pra outro produto, adiciona uma linha aqui, ex:
-    // calendarios: { tid: 'TOKEN_DO_CONTAINER', checkout: 'LINK_DO_CLONE_NA_WIAPY' }
-  };
-
-  var params = new URLSearchParams(window.location.search);
-  var from = params.get('from') || 'minibiblias'; // enquanto só existe esse, é o padrão
-  var origem = ORIGENS[from] || ORIGENS['minibiblias'];
-
-  // injeta o script de rastreio com o token certo
-  (function(s,e,n,t,i){s[n]=s[n]||function(){(s[n].q=s[n].q||[]).push(arguments)};
-  var js=e.createElement('script');js.async=1;js.src=t+'?tid='+i;
-  e.head.appendChild(js)})(window,document,'sentinel','https://api.crispapelariapersonalizada.online/api/t/tracker.js',origem.tid);
-
-  // corrige o link de todos os botões de compra pro checkout certo
-  document.querySelectorAll('a[href*="pay.wiapy.com"]').forEach(function(a){
-    a.href = origem.checkout;
-  });
-})();
-</script>
 </head>
 <body>
 
@@ -830,5 +804,34 @@
       }
     })();
   </script>
+<script>
+(function(){
+  var ORIGENS = {
+    minibiblias: {
+      tid: 'b71b7fb9-c263-46ce-b25a-b694d5d6f737',
+      checkout: 'https://pay.wiapy.com/Hs0PmYM7lM8',
+      popup: 'https://pay.wiapy.com/C21tX2H9jNl'
+    },
+    moldescaixas: {
+      tid: 'a49c109b-ab8f-4f99-a725-df7cddcfaf53',
+      checkout: 'https://pay.wiapy.com/7ht5Iu8rTbs',
+      popup: 'https://pay.wiapy.com/Q61gGHfbP7'
+    }
+  };
+
+  var params = new URLSearchParams(window.location.search);
+  var from = params.get('from') || 'minibiblias';
+  var origem = ORIGENS[from] || ORIGENS['minibiblias'];
+
+  (function(s,e,n,t,i){s[n]=s[n]||function(){(s[n].q=s[n].q||[]).push(arguments)};
+  var js=e.createElement('script');js.async=1;js.src=t+'?tid='+i;
+  e.head.appendChild(js)})(window,document,'sentinel','https://api.crispapelariapersonalizada.online/api/t/tracker.js',origem.tid);
+
+  document.querySelectorAll('a[href*="pay.wiapy.com"]').forEach(function(a){
+    var texto = a.textContent.toLowerCase();
+    a.href = texto.includes('9,90') ? origem.popup : origem.checkout;
+  });
+})();
+</script>
 </body>
 </html>
